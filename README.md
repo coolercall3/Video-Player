@@ -1,4 +1,4 @@
-# 🎬 Python Video Player
+# 🎬 Video Player
 
 A desktop-based video player developed using **Python** and open-source multimedia libraries. The project was designed to provide a simple interface for playing and controlling local video files while handling multiple video formats efficiently.
 
