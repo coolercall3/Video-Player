@@ -1,237 +1,93 @@
-# 🎬 Video Player
+# Framehouse Video Player
 
-A desktop-based video player developed using **Python** and open-source multimedia libraries. The project was designed to provide a simple interface for playing and controlling local video files while handling multiple video formats efficiently.
+A lightweight, browser-based video player for opening local video files and controlling playback. This repository contains an HTML/CSS/JavaScript implementation using the browser's native `HTMLVideoElement`.
 
-## 📌 Project Overview
+## Features
 
-The Python Video Player is a lightweight media player capable of processing and playing local video files.
+- Open videos from disk or drag them onto the player.
+- Play, pause, seek, skip backward/forward 10 seconds, mute, adjust volume, change playback speed, and enter fullscreen when supported.
+- Add local files to a session queue; choose between local and sample videos.
+- Mark individual videos as saved temporarily during the current session.
+- Clear other queued videos while keeping the current selection.
+- Accessible control labels, focus indicators, and helpful feedback when media fails to load.
 
-The project focuses on implementing the core functionality required in a media player, including video playback, playback controls, file handling, and multimedia processing.
+Local files are played through browser object URLs. The player does not upload those files to a server. The queue and saved markers are in memory and reset when the page reloads.
 
-The backend handles video processing and playback through **FFmpeg** and **OpenCV/VLC bindings**.
+## Run locally
 
----
-
-## ✨ Features
-
-* ▶️ Play video files
-* ⏸️ Pause video playback
-* ⏩ Fast-forward
-* ⏪ Rewind
-* 🔄 Seek through video
-* 📂 Open and handle local video files
-* 🎥 Support for multiple video formats
-* ⚙️ Multimedia processing using FFmpeg
-* 🖥️ Desktop-based application
-
----
-
-## 🛠️ Technologies Used
-
-| Technology              | Purpose                                  |
-| ----------------------- | ---------------------------------------- |
-| **Python**              | Core application development             |
-| **FFmpeg**              | Multimedia processing and video decoding |
-| **OpenCV**              | Video processing                         |
-| **VLC Python Bindings** | Video playback functionality             |
-| **VS Code**             | Development environment                  |
-
----
-
-## 🏗️ Project Architecture
-
-The basic flow of the application is:
-
-```text
-             User
-               │
-               ▼
-        Video Player UI
-               │
-               ▼
-        Python Backend
-               │
-       ┌───────┴────────┐
-       ▼                ▼
-   VLC Bindings       OpenCV
-       │                │
-       └───────┬────────┘
-               ▼
-             FFmpeg
-               │
-               ▼
-        Video Processing
-               │
-               ▼
-          Video Output
-```
-
----
-
-## ⚙️ How It Works
-
-### 1. Select a Video
-
-The user selects a video file stored locally on the computer.
-
-### 2. File Handling
-
-The application identifies the selected media file and passes it to the playback backend.
-
-### 3. Video Processing
-
-The application uses multimedia libraries such as **FFmpeg**, **OpenCV**, and **VLC bindings** to process and decode the video.
-
-### 4. Playback
-
-The decoded video is displayed through the media player.
-
-### 5. Playback Controls
-
-The user can control playback using:
-
-* Play
-* Pause
-* Seek
-* Fast-forward
-* Rewind
-
----
-
-## 📂 Project Structure
-
-```text
-Video-Player/
-│
-├── main.py
-├── README.md
-├── requirements.txt
-│
-├── assets/
-│   └── ...
-│
-└── ...
-```
-
-> The exact project structure may vary depending on the final implementation.
-
----
-
-## 🚀 Installation
-
-### Prerequisites
-
-Make sure you have:
-
-* Python 3.x
-* VLC Media Player
-* FFmpeg
-* Git
-
-installed on your system.
-
-### Clone the Repository
+Clone the repository:
 
 ```bash
-git clone <your-repository-url>
-```
-
-Navigate into the project:
-
-```bash
+git clone https://github.com/coolercall3/Video-Player.git
 cd Video-Player
 ```
 
-### Install Python Dependencies
+Open `index.html` in a modern web browser. No build step, package installation, Python runtime, VLC, or FFmpeg is required to use this web version.
+
+Alternatively, if Python 3 is already installed, serve the static files:
 
 ```bash
-pip install -r requirements.txt
+python -m http.server 8000
 ```
 
-If you don't have a `requirements.txt` yet, install the required libraries individually according to the project's implementation.
+Visit <http://localhost:8000>. You can open your own video with **Add Video** even when the remote samples are unavailable.
 
----
+## File formats and limitations
 
-## ▶️ Running the Application
+Playback depends on the browser's supported container and codec combinations. MP4 (H.264/AAC) and WebM (VP8/VP9/Opus) are common choices, but support varies by browser and operating system. A file's extension alone does not guarantee it is playable. Unsupported or inaccessible media reports an error rather than crashing the controls.
 
-Run the main Python file:
+The sample videos, poster images, thumbnails and web fonts load from external URLs (MDN, Coverr, Unsplash and Google Fonts). They are examples, not required for local playback; availability and licensing are governed by their respective providers. The player does not transcode video, manage DRM or download streaming videos.
+
+## Project structure
+
+```text
+Video-Player/
+├── index.html               # player layout and controls
+├── styles.css               # responsive layout and theme
+├── app.js                   # media, queue and playback logic
+├── tests/
+│   └── player.test.cjs      # deterministic player interaction tests
+└── README.md
+```
+
+### Architecture
+
+```text
+Local file picker / drag-and-drop / sample queue
+                     |
+              Object URL or video URL
+                     |
+          Native HTMLVideoElement
+                     |
+          Media events and playback state
+                     |
+        UI controls, timeline, and queue
+```
+
+`app.js` listens to browser media events. It guards seeking until metadata is available, clamps seek positions to the duration, updates accessible play/mute state, and handles rejected playback requests. Object URLs remain valid while a local video is in the queue and are revoked when removed or when the page is discarded.
+
+## Tests
+
+With Node.js 20 or later:
 
 ```bash
-python main.py
+node --check app.js
+node --test tests/player.test.cjs
 ```
 
-The video player should launch and allow you to select and play local video files.
+The tests run the actual application JavaScript against small deterministic DOM and media doubles. They cover invalid durations, seeking, local file queueing, per-video save state, object URL disposal, unsupported files, playback rejection and mute behavior. They do not verify browser codec support or real video decoding.
 
----
+For a manual smoke test, open the page in a browser, choose a known-good local MP4/WebM, check play/pause, skip and seek, add a second file, switch between items, mute/unmute, and clear the queue while keeping the active clip.
 
-## 🎮 Playback Controls
+## Future improvements
 
-| Control        | Function                                  |
-| -------------- | ----------------------------------------- |
-| ▶️ Play        | Starts video playback                     |
-| ⏸️ Pause       | Pauses the current video                  |
-| ⏩ Fast Forward | Moves playback forward                    |
-| ⏪ Rewind       | Moves playback backward                   |
-| 🔄 Seek        | Moves to a specific position in the video |
-| 📂 Open        | Selects a local video file                |
+- Persist queue metadata and preferences (without persisting local file contents).
+- Subtitle and caption tracks.
+- Keyboard playback shortcuts.
+- Richer playlist management.
 
----
+## Author and development notes
 
-## 🧠 Key Learning Outcomes
+Original project by Anshuman Singh, with AI-assisted repository maintenance and test additions. This README documents the browser player actually checked into this repository. A separate Python/VLC/FFmpeg desktop implementation, if available, would require its own source files and setup instructions.
 
-Through this project, I gained practical experience in:
-
-* Python application development
-* Multimedia processing
-* Video file handling
-* Working with third-party Python libraries
-* FFmpeg integration
-* OpenCV-based video processing
-* VLC Python bindings
-* Implementing playback controls
-* Backend logic for desktop applications
-* Debugging and handling media-processing issues
-
----
-
-## 🔧 Challenges
-
-One of the major challenges was integrating different multimedia components while maintaining smooth video playback.
-
-The project required understanding how video files are processed and decoded and how playback controls interact with the underlying media player.
-
-Working with **FFmpeg, OpenCV, and VLC bindings** also provided practical experience in integrating external libraries into a Python application.
-
----
-
-## 🔮 Future Improvements
-
-Possible improvements include:
-
-* Playlist support
-* Volume control
-* Full-screen mode
-* Subtitle support
-* Audio track selection
-* Playback speed control
-* Keyboard shortcuts
-* Improved user interface
-* Video thumbnail previews
-* Recently played files
-* Dark/light themes
-
----
-
-## 👨‍💻 Author
-
-**Anshuman Singh**
-
-B.Tech – Computer Science and Engineering
-
-Hyderabad, India
-
----
-
-## 📄 License
-
-This project is intended for educational and portfolio purposes.
+Educational portfolio project.

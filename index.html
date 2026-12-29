@@ -49,8 +49,9 @@
       </div>
       <div class="title-row">
         <div><h1 id="videoTitle">A Moment of Bloom</h1><p id="videoMeta">Sample footage <span>•</span> 00:06 <span>•</span> Added today</p></div>
-        <button class="save-button" id="saveButton" type="button"><span>☆</span> SAVE</button>
+        <button class="save-button" id="saveButton" type="button" aria-pressed="false"><span>☆</span> SAVE</button>
       </div>
+      <p class="player-status" id="playerStatus" role="status" aria-live="polite"></p>
     </section>
 
     <aside class="queue-column">
@@ -67,7 +68,7 @@
         </button>
       </div>
       <div class="queue-footer"><button class="text-button" id="clearQueue" type="button">CLEAR QUEUE <span>↗</span></button><span>3 VIDEOS</span></div>
-      <div class="tip"><span class="tip-icon">✦</span><p><strong>Make room for a good watch.</strong><br>Drop any video file to add it to your library.</p></div>
+      <div class="tip"><span class="tip-icon">✦</span><p><strong>Make room for a good watch.</strong><br>Drop a video file to add it to your queue for this session.</p></div>
     </aside>
   </main>
   <footer class="footer"><span>FRAMEHOUSE / 2024</span><span>QUIETLY MADE FOR LOUD STORIES</span><span>v1.0.0</span></footer>
