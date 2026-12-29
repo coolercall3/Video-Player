@@ -13,6 +13,12 @@ A lightweight, browser-based video player for opening local video files and cont
 
 Local files are played through browser object URLs. The player does not upload those files to a server. The queue and saved markers are in memory and reset when the page reloads.
 
+## Documentation
+
+- [User guide](docs/user-guide.md) — setup, controls, queue workflows and privacy.
+- [Technical architecture](docs/architecture.md) — component overview, state, event flow, function reference and interview discussion.
+- [Testing and troubleshooting](docs/testing.md) — regression coverage, manual smoke-test checklist and diagnostic guidance.
+
 ## Run locally
 
 Clone the repository:
